@@ -9,8 +9,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
     <Shell>
       <div className="pt-4">
         <span className="inline-flex rounded-full border border-line bg-white px-4 py-1.5 text-sm font-medium text-brand">2 minutos · 2 minutes</span>
-        <h1 className="mt-5 text-4xl font-bold tracking-tight text-brand leading-tight">
-          A sua opinião <span className="text-gold-deep">conta</span>
+        <h1 className="mt-5 font-display text-5xl font-semibold tracking-tight text-brand leading-tight">
+          A sua opinião <span className="italic text-gold-deep">conta</span>
         </h1>
         <p className="mt-2 text-lg text-brand/70">Your opinion matters</p>
         <p className="mt-6 text-brand/80">Ajude-nos a melhorar a sua experiência no Montebelo Indy. Escolha o idioma para começar.</p>

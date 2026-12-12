@@ -22,7 +22,7 @@ export default async function Questionnaire({
 
   return (
     <Shell backHref={`/${lang}${q}`} backLabel={t[lang].back}>
-      <h1 className="text-3xl font-bold tracking-tight text-brand">{lang === "pt" ? data.area.namePt : data.area.nameEn}</h1>
+      <h1 className="font-display text-4xl font-semibold tracking-tight text-brand">{lang === "pt" ? data.area.namePt : data.area.nameEn}</h1>
       <SurveyForm
         lang={lang}
         areaSlug={data.area.slug}

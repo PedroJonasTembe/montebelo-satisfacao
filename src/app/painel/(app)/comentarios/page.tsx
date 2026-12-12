@@ -89,7 +89,8 @@ export default async function Comments({ searchParams }: { searchParams: Promise
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight text-brand">Comentários</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-deep mb-2">Hóspedes</p>
+          <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-brand">Comentários</h1>
           <p className="mt-2 text-lg text-brand/70">
             {counts.total} comentários {month === now ? "neste mês" : "no mês escolhido"} · {counts.aberto} por tratar
           </p>
@@ -123,7 +124,7 @@ export default async function Comments({ searchParams }: { searchParams: Promise
         />
       </div>
 
-      <div className="mt-6 rounded-3xl border border-line bg-white overflow-hidden">
+      <div className="mt-6 card overflow-hidden">
         {rows.length === 0 ? (
           <Empty icon={MessageSquareText} title="Nenhum comentário encontrado" text="Experimente mudar o mês ou os filtros." />
         ) : (
@@ -131,7 +132,7 @@ export default async function Comments({ searchParams }: { searchParams: Promise
             {/* computador: tabela */}
             <table className="hidden lg:table w-full">
               <thead>
-                <tr className="bg-cream-2 text-left text-[15px] text-brand/70">
+                <tr className="bg-ivory text-left text-xs uppercase tracking-wider text-brand-soft">
                   <th className="font-medium py-5 pl-8">Comentário</th>
                   <th className="font-medium py-5">Área</th>
                   <th className="font-medium py-5">Avaliação</th>

@@ -115,7 +115,7 @@ export function SurveyForm({
 
   return (
     <form onSubmit={submit} className="mt-4" noValidate>
-      <div className="sticky top-0 z-10 -mx-5 px-5 py-3 bg-cream-2/95 backdrop-blur">
+      <div className="sticky top-0 z-10 -mx-5 px-5 py-3 bg-ivory/95 backdrop-blur">
         <div className="h-2 rounded-full bg-pill overflow-hidden">
           <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${progress}%` }} />
         </div>
@@ -129,7 +129,7 @@ export function SurveyForm({
             <fieldset
               key={q.key}
               id={`q-${q.key}`}
-              className={`rounded-3xl bg-white p-5 border transition ${isMissing ? "border-red-400 ring-4 ring-red-50" : "border-line"}`}
+              className={`rounded-3xl bg-white p-5 border shadow-sm transition ${isMissing ? "border-red-400 ring-4 ring-red-50" : "border-line"}`}
             >
               <legend className="sr-only">{q.text}</legend>
               <div className="flex items-start justify-between gap-3">

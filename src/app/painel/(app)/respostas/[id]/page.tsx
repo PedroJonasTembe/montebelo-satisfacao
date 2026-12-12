@@ -42,7 +42,7 @@ export default async function ResponseDetail({ params }: { params: Promise<{ id:
       </Link>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-brand">{r.area.namePt}</h1>
+          <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-brand">{r.area.namePt}</h1>
           <p className="mt-2 text-brand/70">
             {fmtDate(r.r.submittedAt)} às {fmtTime(r.r.submittedAt)} · {r.tp?.name ?? "QR geral"} · {r.r.locale === "pt" ? "Português" : "Inglês"}
           </p>

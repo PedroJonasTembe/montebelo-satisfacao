@@ -64,7 +64,8 @@ export default async function Responses({ searchParams }: { searchParams: Promis
       <PageTop crumbs={[{ label: "Painel", href: "/painel" }, { label: "Respostas" }]} />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight text-brand">Respostas</h1>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-deep mb-2">Hóspedes</p>
+          <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-brand">Respostas</h1>
           <p className="mt-2 text-lg text-brand/70">{rows.length} respostas com os filtros actuais</p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -87,13 +88,13 @@ export default async function Responses({ searchParams }: { searchParams: Promis
         <SelectParam name="ponto" allLabel="Todos os pontos de contacto" options={tpList.map((t) => ({ value: t.code, label: t.name }))} />
       </div>
 
-      <div className="mt-6 rounded-3xl border border-line bg-white overflow-hidden">
+      <div className="mt-6 card overflow-hidden">
         {rows.length === 0 ? (
           <Empty icon={ClipboardList} title="Nenhuma resposta encontrada" text="Experimente mudar o mês ou os filtros." />
         ) : (
           <table className="w-full">
             <thead>
-              <tr className="bg-cream-2 text-left text-[15px] text-brand/70">
+              <tr className="bg-ivory text-left text-xs uppercase tracking-wider text-brand-soft">
                 <th className="font-medium py-5 pl-6 sm:pl-8">Área</th>
                 <th className="font-medium py-5 hidden md:table-cell">Ponto de contacto</th>
                 <th className="font-medium py-5">Avaliação</th>

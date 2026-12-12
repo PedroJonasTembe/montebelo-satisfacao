@@ -47,7 +47,7 @@ export function LightChip({ light }: { light: Light }) {
 }
 
 export function DeltaText({ v, suffix = "vs mês anterior" }: { v: number | null; suffix?: string }) {
-  if (v == null) return <span className="text-brand-soft">Sem comparação com o mês anterior</span>;
+  if (v == null) return <span className="text-brand-soft">{suffix ? "Sem comparação com o mês anterior" : "Sem comparação"}</span>;
   const cls = v > 0.05 ? "text-emerald-700" : v < -0.05 ? "text-red-600" : "text-brand-soft";
   const arrow = v > 0.05 ? "↑" : v < -0.05 ? "↓" : "→";
   return (
@@ -76,14 +76,14 @@ export function Crumbs({ items }: { items: { label: string; href?: string }[] })
 }
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <section className={`rounded-3xl border border-line bg-white ${className}`}>{children}</section>;
+  return <section className={`card ${className}`}>{children}</section>;
 }
 
 export function CardHeader({ title, action, sub }: { title: string; action?: React.ReactNode; sub?: string }) {
   return (
     <div className="flex items-start justify-between gap-4 px-6 pt-6">
       <div>
-        <h2 className="text-lg font-semibold text-brand">{title}</h2>
+        <h2 className="font-display text-[22px] font-semibold text-brand">{title}</h2>
         {sub && <p className="text-sm text-brand-soft mt-0.5">{sub}</p>}
       </div>
       {action}
@@ -105,10 +105,10 @@ export function Kpi({
   accent?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-3xl border border-line bg-white p-6 flex flex-col">
+    <div className="card p-6 flex flex-col">
       <div className="flex items-start justify-between gap-3">
         <p className="text-[15px] text-brand/80">{label}</p>
-        <span className="grid place-items-center w-11 h-11 rounded-2xl bg-cream text-gold-deep shrink-0">
+        <span className="grid place-items-center w-11 h-11 rounded-full bg-cream text-gold-deep shrink-0 ring-4 ring-cream/50">
           <Icon className="w-5 h-5" />
         </span>
       </div>
@@ -134,13 +134,13 @@ export function Pill({ children, tone = "neutral" }: { children: React.ReactNode
 
 export function Segmented({ options, value, hrefFor }: { options: { value: string; label: string }[]; value: string; hrefFor: (v: string) => string }) {
   return (
-    <div className="inline-flex rounded-full bg-pill p-1">
+    <div className="inline-flex rounded-full bg-white border border-line p-1 shadow-sm">
       {options.map((o) => (
         <Link
           key={o.value}
           href={hrefFor(o.value)}
           className={`rounded-full px-4 py-2 text-sm whitespace-nowrap transition ${
-            value === o.value ? "bg-white text-brand font-semibold shadow-sm" : "text-brand/70 hover:text-brand"
+            value === o.value ? "bg-brand-deep text-white font-semibold" : "text-brand/70 hover:text-brand"
           }`}
         >
           {o.label}
@@ -196,6 +196,16 @@ export function Empty({ title, text, icon: Icon }: { title: string; text?: strin
       )}
       <p className="font-semibold text-brand">{title}</p>
       {text && <p className="text-sm text-brand-soft mt-1">{text}</p>}
+    </div>
+  );
+}
+
+export function PageTitle({ title, sub, eyebrow }: { title: string; sub?: React.ReactNode; eyebrow?: string }) {
+  return (
+    <div>
+      {eyebrow && <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-deep mb-2">{eyebrow}</p>}
+      <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-brand">{title}</h1>
+      {sub && <p className="mt-2 text-lg text-brand/70">{sub}</p>}
     </div>
   );
 }

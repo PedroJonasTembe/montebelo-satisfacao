@@ -14,7 +14,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const short = (slug: string, name: string) => (slug === "restaurante" ? "Restaurante" : slug === "spa" ? "Health Club & Spa" : name);
 
   return (
-    <div className="min-h-dvh lg:flex bg-white">
+    <div className="min-h-dvh lg:flex bg-ivory">
       <Sidebar user={{ name: s.name, role: s.role }} areas={list.map((a) => ({ slug: a.slug, name: short(a.slug, a.namePt) }))} pending={pending} />
       <div className="flex-1 min-w-0">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pb-16">{children}</div>

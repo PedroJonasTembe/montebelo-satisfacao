@@ -1,13 +1,14 @@
-import Image from "next/image";
+import { Logo } from "./brand";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export function Shell({ children, backHref, backLabel }: { children: React.ReactNode; backHref?: string; backLabel?: string }) {
   return (
-    <div className="min-h-dvh flex flex-col bg-cream-2">
-      <header className="bg-brand">
-        <div className="mx-auto max-w-xl px-5 py-6 flex items-center justify-center">
-          <Image src="/logo-white.png" alt="Montebelo Indy Maputo Congress Hotel" width={368} height={53} priority className="h-9 w-auto" />
+    <div className="min-h-dvh flex flex-col bg-ivory">
+      <header className="relative overflow-hidden bg-gradient-to-br from-brand to-brand-deep">
+        <div className="absolute inset-0 stripes opacity-60" />
+        <div className="relative mx-auto max-w-xl px-5 py-7 flex items-center justify-center">
+          <Logo className="h-10" color="#fff" />
         </div>
         <div className="h-1 bg-gradient-to-r from-gold-soft via-gold to-gold-soft" />
       </header>
