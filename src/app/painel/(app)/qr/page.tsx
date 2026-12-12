@@ -12,7 +12,7 @@ function QrCard({ title, sub, code, base, main }: { title: string; sub: string; 
   const q = code ? `code=${encodeURIComponent(code)}&` : "";
   const link = `${base}/${code ? `?p=${code}` : ""}`;
   return (
-    <div className={`rounded-3xl border p-6 flex flex-col ${main ? "border-gold bg-gradient-to-b from-white to-cream shadow-lg shadow-gold/10" : "border-line bg-white shadow-sm"}`}>
+    <div className={`rounded-3xl border p-6 flex flex-col ${main ? "border-gold bg-gradient-to-b from-white to-cream " : "border-line bg-white"}`}>
       <div className="rounded-2xl bg-white border border-line p-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/api/admin/qr?${q}format=svg`} alt={`QR ${title}`} className="w-full aspect-square" />
@@ -41,8 +41,7 @@ export default async function QrPage() {
   return (
     <>
       <PageTop crumbs={[{ label: "Painel", href: "/painel" }, { label: "Códigos QR" }]} />
-      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-deep mb-2">Ferramentas</p>
-      <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-brand">Códigos QR</h1>
+      <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand">Códigos QR</h1>
       <p className="mt-2 text-lg text-brand/70 max-w-3xl">
         Todos levam ao mesmo questionário. Os QR por local registam onde foram lidos, para saber de onde vêm as avaliações. PNG para impressão rápida, SVG para a gráfica.
       </p>

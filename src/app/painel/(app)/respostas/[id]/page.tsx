@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asc, eq } from "drizzle-orm";
-import { ArrowLeft, Check, Mail, Phone, User } from "lucide-react";
+import { ArrowLeft, Mail, Phone, User } from "lucide-react";
 import { db, responses, answers, questions, areas, touchpoints, comments } from "@/db";
 import { requireSession } from "@/lib/auth";
 import { allowedAreaIds } from "@/lib/dashboard";
 import { PageTop } from "@/components/page-top";
 import { Card, CardHeader, Pill, Stars, fmtAvg, fmtDate, fmtTime } from "@/components/ui";
-import { setHandled } from "../../../actions";
+import { HandledToggle } from "@/components/handled-toggle";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +42,7 @@ export default async function ResponseDetail({ params }: { params: Promise<{ id:
       </Link>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-brand">{r.area.namePt}</h1>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand">{r.area.namePt}</h1>
           <p className="mt-2 text-brand/70">
             {fmtDate(r.r.submittedAt)} às {fmtTime(r.r.submittedAt)} · {r.tp?.name ?? "QR geral"} · {r.r.locale === "pt" ? "Português" : "Inglês"}
           </p>
@@ -82,13 +82,7 @@ export default async function ResponseDetail({ params }: { params: Promise<{ id:
               {r.c ? (
                 <>
                   <p className="text-[15px] text-brand leading-relaxed">“{r.c.text}”</p>
-                  <form action={setHandled} className="mt-4">
-                    <input type="hidden" name="id" value={r.c.id} />
-                    <input type="hidden" name="handled" value={r.c.handled ? "0" : "1"} />
-                    <button className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold ${r.c.handled ? "bg-emerald-50 text-emerald-800" : "border border-line hover:bg-brand hover:text-white"}`}>
-                      <Check className="w-4 h-4" /> {r.c.handled ? "Tratado · reabrir" : "Marcar tratado"}
-                    </button>
-                  </form>
+                  <div className="mt-4"><HandledToggle id={r.c.id} handled={r.c.handled} /></div>
                 </>
               ) : (
                 <p className="text-sm text-brand-soft">O cliente não deixou comentário.</p>

@@ -83,7 +83,7 @@ export function CardHeader({ title, action, sub }: { title: string; action?: Rea
   return (
     <div className="flex items-start justify-between gap-4 px-6 pt-6">
       <div>
-        <h2 className="font-display text-[22px] font-semibold text-brand">{title}</h2>
+        <h2 className="text-lg font-bold text-brand">{title}</h2>
         {sub && <p className="text-sm text-brand-soft mt-0.5">{sub}</p>}
       </div>
       {action}
@@ -105,15 +105,15 @@ export function Kpi({
   accent?: React.ReactNode;
 }) {
   return (
-    <div className="card p-6 flex flex-col">
+    <div className="card p-5 sm:p-6 flex flex-col">
       <div className="flex items-start justify-between gap-3">
         <p className="text-[15px] text-brand/80">{label}</p>
-        <span className="grid place-items-center w-11 h-11 rounded-full bg-cream text-gold-deep shrink-0 ring-4 ring-cream/50">
+        <span className="grid place-items-center w-11 h-11 rounded-2xl bg-cream text-gold-deep shrink-0">
           <Icon className="w-5 h-5" />
         </span>
       </div>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 -mt-1">
-        <p className="text-4xl font-bold tracking-tight text-brand tabular">{value}</p>
+        <p className="text-4xl font-extrabold tracking-tight text-brand tabular">{value}</p>
         {accent}
       </div>
       <p className="mt-3 text-sm">{foot}</p>
@@ -134,13 +134,13 @@ export function Pill({ children, tone = "neutral" }: { children: React.ReactNode
 
 export function Segmented({ options, value, hrefFor }: { options: { value: string; label: string }[]; value: string; hrefFor: (v: string) => string }) {
   return (
-    <div className="inline-flex rounded-full bg-white border border-line p-1 shadow-sm">
+    <div className="inline-flex rounded-full bg-cream p-1">
       {options.map((o) => (
         <Link
           key={o.value}
           href={hrefFor(o.value)}
           className={`rounded-full px-4 py-2 text-sm whitespace-nowrap transition ${
-            value === o.value ? "bg-brand-deep text-white font-semibold" : "text-brand/70 hover:text-brand"
+            value === o.value ? "bg-white text-brand font-semibold shadow-sm" : "text-brand/70 hover:text-brand"
           }`}
         >
           {o.label}
@@ -204,8 +204,45 @@ export function PageTitle({ title, sub, eyebrow }: { title: string; sub?: React.
   return (
     <div>
       {eyebrow && <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-deep mb-2">{eyebrow}</p>}
-      <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-brand">{title}</h1>
+      <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand">{title}</h1>
       {sub && <p className="mt-2 text-lg text-brand/70">{sub}</p>}
+    </div>
+  );
+}
+
+export function Pager({ page, total, pageSize, hrefFor }: { page: number; total: number; pageSize: number; hrefFor: (p: number) => string }) {
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  const from = total ? (page - 1) * pageSize + 1 : 0;
+  const to = Math.min(total, page * pageSize);
+  return (
+    <div className="flex items-center justify-end gap-3 px-5 py-4 border-t border-line text-sm text-brand-soft">
+      <span className="tabular">{from}–{to} de {total}</span>
+      {page > 1 ? (
+        <Link href={hrefFor(page - 1)} className="grid place-items-center w-9 h-9 rounded-full border border-line text-brand hover:bg-cream-2" aria-label="Página anterior"><ChevronLeft className="w-4 h-4" /></Link>
+      ) : (
+        <span className="grid place-items-center w-9 h-9 rounded-full border border-line text-sand-dark"><ChevronLeft className="w-4 h-4" /></span>
+      )}
+      {page < pages ? (
+        <Link href={hrefFor(page + 1)} className="grid place-items-center w-9 h-9 rounded-full border border-line text-brand hover:bg-cream-2" aria-label="Página seguinte"><ChevronRight className="w-4 h-4" /></Link>
+      ) : (
+        <span className="grid place-items-center w-9 h-9 rounded-full border border-line text-sand-dark"><ChevronRight className="w-4 h-4" /></span>
+      )}
+    </div>
+  );
+}
+
+export function Avatar({ name, fallback }: { name?: string | null; fallback: string }) {
+  const txt = name
+    ? name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("")
+    : fallback;
+  return <span className="grid place-items-center w-12 h-12 rounded-full bg-cream text-gold-deep font-bold text-sm shrink-0">{txt}</span>;
+}
+
+export function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-4 py-2.5">
+      <span className="text-[15px] text-brand-soft">{label}</span>
+      <span className="text-[15px] text-brand text-right">{children}</span>
     </div>
   );
 }

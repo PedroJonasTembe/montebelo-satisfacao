@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ClipboardList, MessageSquareText } from "lucide-react";
+import { ArrowRight, ClipboardList, Gauge, MessageSquareText, ThumbsUp, TrendingUp } from "lucide-react";
 import { requireSession } from "@/lib/auth";
 import { getAreaDetail } from "@/lib/dashboard";
 import { currentMonthMaputo, shiftMonth, trafficLight } from "@/lib/metrics";
 import { getTraffic } from "@/lib/questionnaire";
 import { PageTop } from "@/components/page-top";
-import { Card, CardHeader, Empty, LIGHT, MonthPicker, Pill, Stars, fmtAgo, fmtDelta, fmtNps, fmtPct } from "@/components/ui";
+import { Card, CardHeader, DeltaText, Empty, Kpi, LightChip, LIGHT, MonthPicker, Pill, Stars, fmtAgo, fmtDelta, fmtNps, fmtPct } from "@/components/ui";
 import { TrendChart } from "@/components/trend-chart";
 import { areaIcon } from "@/components/area-icons";
-import { LIGHT_HEX, Ring } from "@/components/gauges";
 
 export const dynamic = "force-dynamic";
 
@@ -29,47 +28,32 @@ export default async function AreaPage({ params, searchParams }: { params: Promi
   const d = await getAreaDetail(month, slug, s, traffic);
   if (!d) notFound();
   const Icon = areaIcon(slug);
-  const ringColor = LIGHT_HEX[trafficLight(d.is, d.n, { ...traffic, minResponses: 1 })];
 
   return (
     <>
       <PageTop crumbs={[{ label: "Painel", href: "/painel" }, { label: "Áreas" }, { label: d.area.namePt }]} />
 
-      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-brand-deep text-white shadow-xl shadow-brand/20">
-        <div className="absolute inset-0 stripes opacity-60" />
-        <Icon className="pointer-events-none absolute -right-10 -bottom-14 w-72 h-72 text-white/[0.04]" />
-        <div className="relative grid gap-8 p-7 sm:p-10 lg:grid-cols-[auto_1fr_auto] lg:items-center">
-          <Ring value={d.is} size={168} stroke={13} color={ringColor}>
-            <div>
-              <p className="font-display text-4xl font-semibold tabular">{fmtPct(d.is)}</p>
-              <p className="text-xs text-white/60 mt-1">{LIGHT[d.light].label}</p>
-            </div>
-          </Ring>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+        <div className="flex items-center gap-4">
+          <span className="grid place-items-center w-16 h-16 rounded-2xl bg-cream text-gold-deep shrink-0">
+            <Icon className="w-7 h-7" />
+          </span>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold">Área</p>
-            <h1 className="mt-3 font-display text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1]">{d.area.namePt}</h1>
-            <p className="mt-2 text-white/70">{d.area.descPt}</p>
-            <div className="mt-6 grid grid-cols-3 gap-3 max-w-lg">
-              {[
-                { label: "Respostas", value: String(d.n), hint: `${d.prevN} no mês anterior` },
-                { label: "NPS", value: fmtNps(d.nps), hint: d.promoters == null ? "Sem respostas" : `${Math.round(d.promoters)}% promotores` },
-                { label: "Variação", value: fmtDelta(d.deltaPrev), hint: "vs mês anterior" },
-              ].map((k) => (
-                <div key={k.label} className="rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-3">
-                  <p className="text-xs text-white/60">{k.label}</p>
-                  <p className="mt-1 text-xl font-bold tabular whitespace-nowrap">{k.value}</p>
-                  <p className="mt-0.5 text-[11px] text-white/50 truncate">{k.hint}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="[&_a]:text-white [&_span]:text-white [&>div]:bg-white/[0.06] [&>div]:border-white/15 self-start">
-            <MonthPicker month={month} prev={shiftMonth(month, -1)} next={month < now ? shiftMonth(month, 1) : null} hrefFor={(x) => `/painel/areas/${slug}?m=${x}`} />
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand">{d.area.namePt}</h1>
+            <p className="mt-1 text-brand/70">{d.area.descPt}</p>
           </div>
         </div>
+        <MonthPicker month={month} prev={shiftMonth(month, -1)} next={month < now ? shiftMonth(month, 1) : null} hrefFor={(x) => `/painel/areas/${slug}?m=${x}`} />
+      </div>
+
+      <section className="mt-6 grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+        <Kpi label="Satisfação" icon={Gauge} value={fmtPct(d.is)} accent={<LightChip light={d.light} />} foot={<DeltaText v={d.deltaPrev} suffix="vs mês ant." />} />
+        <Kpi label="Respostas" icon={ClipboardList} value={d.n} foot={<span className="text-brand-soft">{d.prevN} no mês anterior</span>} />
+        <Kpi label="NPS" icon={ThumbsUp} value={fmtNps(d.nps)} foot={<span className="text-brand-soft">{d.promoters == null ? "Sem respostas" : `${Math.round(d.promoters)}% recomendam`}</span>} />
+        <Kpi label="Variação" icon={TrendingUp} value={fmtDelta(d.deltaPrev)} foot={<span className="text-brand-soft">Face ao mês anterior</span>} />
       </section>
 
-      <section className="mt-8 grid gap-6 xl:grid-cols-5">
+      <section className="mt-6 grid gap-4 sm:gap-6 xl:grid-cols-5">
         <Card className="xl:col-span-3">
           <CardHeader title="Resultado por pergunta" sub="Da pior para a melhor · é aqui que estão as oportunidades de melhoria" />
           {d.questions.length === 0 ? (
@@ -81,7 +65,7 @@ export default async function AreaPage({ params, searchParams }: { params: Promi
                 return (
                   <li key={q.key}>
                     <div className="flex items-baseline justify-between gap-4">
-                      <p className="text-[15px] text-brand"><span className="inline-block w-7 font-display text-gold-deep">{String(i + 1).padStart(2, "0")}</span>{q.text}</p>
+                      <p className="text-[15px] text-brand"><span className="inline-block w-7 font-semibold text-gold-deep">{String(i + 1).padStart(2, "0")}</span>{q.text}</p>
                       <p className={`font-bold tabular ${LIGHT[light].text}`}>{fmtPct(q.is)}</p>
                     </div>
                     <div className="mt-2 h-2.5 rounded-full bg-pill overflow-hidden">

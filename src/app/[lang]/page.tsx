@@ -18,7 +18,7 @@ export default async function Areas({ params, searchParams }: { params: Promise<
 
   return (
     <Shell backHref={`/${q}`} backLabel={tr.back}>
-      <h1 className="font-display text-4xl font-semibold tracking-tight text-brand">{tr.chooseArea}</h1>
+      <h1 className="text-3xl font-extrabold tracking-tight text-brand">{tr.chooseArea}</h1>
       <p className="mt-2 text-brand/70">{tr.welcomeText}</p>
       <div className="mt-7 grid gap-3">
         {list.map((a) => {

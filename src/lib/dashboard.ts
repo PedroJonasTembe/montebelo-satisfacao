@@ -254,3 +254,41 @@ export async function getAreaDetail(month: string, slug: string, s: Session, tra
     recent,
   };
 }
+
+/** Últimas avaliações recebidas (para a lista da visão geral). */
+export async function latestResponses(allowed: number[] | null, limit = 6) {
+  return db
+    .select({
+      id: responses.id,
+      at: responses.submittedAt,
+      avg: responses.ratingAvg,
+      locale: responses.locale,
+      negative: responses.isNegative,
+      area: areas.namePt,
+      slug: areas.slug,
+      tp: touchpoints.name,
+    })
+    .from(responses)
+    .innerJoin(areas, eq(responses.areaId, areas.id))
+    .leftJoin(touchpoints, eq(responses.touchpointId, touchpoints.id))
+    .where(and(eq(responses.suspicious, false), areaFilter(allowed)))
+    .orderBy(desc(responses.submittedAt))
+    .limit(limit);
+}
+
+/** Por tratar agrupado por área, com a data do último. */
+export async function pendingByArea(allowed: number[] | null) {
+  return db
+    .select({
+      slug: areas.slug,
+      area: areas.namePt,
+      n: sql<number>`count(*)::int`,
+      last: sql<Date>`max(${responses.submittedAt})`,
+    })
+    .from(comments)
+    .innerJoin(responses, eq(comments.responseId, responses.id))
+    .innerJoin(areas, eq(responses.areaId, areas.id))
+    .where(pendingWhere(allowed))
+    .groupBy(areas.slug, areas.namePt)
+    .orderBy(desc(sql`count(*)`));
+}

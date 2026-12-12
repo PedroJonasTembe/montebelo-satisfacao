@@ -29,7 +29,7 @@ export default async function Thanks({
             <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
         </div>
-        <h1 className="mt-6 font-display text-5xl font-semibold tracking-tight text-brand">{tr.thanksTitle}</h1>
+        <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-brand">{tr.thanksTitle}</h1>
         <p className="mt-2 text-brand-soft">{tr.thanksText}</p>
 
         {showLinks && (

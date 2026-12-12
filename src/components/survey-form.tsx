@@ -115,7 +115,7 @@ export function SurveyForm({
 
   return (
     <form onSubmit={submit} className="mt-4" noValidate>
-      <div className="sticky top-0 z-10 -mx-5 px-5 py-3 bg-ivory/95 backdrop-blur">
+      <div className="sticky top-0 z-10 -mx-5 px-5 py-3 bg-cream-2/95 backdrop-blur">
         <div className="h-2 rounded-full bg-pill overflow-hidden">
           <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${progress}%` }} />
         </div>

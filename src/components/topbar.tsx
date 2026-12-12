@@ -24,7 +24,7 @@ export function SearchBox() {
         const q = ref.current?.value.trim();
         if (q) router.push(`/painel/comentarios?q=${encodeURIComponent(q)}`);
       }}
-      className="hidden md:flex items-center gap-3 h-11 w-80 rounded-full border border-line bg-white/80 px-4 shadow-sm focus-within:border-brand/40"
+      className="hidden md:flex items-center gap-3 h-11 w-80 rounded-full border border-line bg-white px-4 focus-within:border-brand/40"
     >
       <Search className="w-5 h-5 text-brand-soft" />
       <input ref={ref} placeholder="Procurar comentários" className="flex-1 bg-transparent outline-none text-[15px] placeholder:text-brand-soft" />

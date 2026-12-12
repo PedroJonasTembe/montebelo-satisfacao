@@ -4,13 +4,12 @@ import { ArrowLeft } from "lucide-react";
 
 export function Shell({ children, backHref, backLabel }: { children: React.ReactNode; backHref?: string; backLabel?: string }) {
   return (
-    <div className="min-h-dvh flex flex-col bg-ivory">
-      <header className="relative overflow-hidden bg-gradient-to-br from-brand to-brand-deep">
-        <div className="absolute inset-0 stripes opacity-60" />
+    <div className="min-h-dvh flex flex-col bg-cream-2">
+      <header className="bg-white border-b border-line">
         <div className="relative mx-auto max-w-xl px-5 py-7 flex items-center justify-center">
-          <Logo className="h-10" color="#fff" />
+          <Logo className="h-9" color="#3e3934" />
         </div>
-        <div className="h-1 bg-gradient-to-r from-gold-soft via-gold to-gold-soft" />
+        <div className="h-1 bg-gold" />
       </header>
       <main className="flex-1 mx-auto w-full max-w-xl px-5 pt-7 pb-14">
         {backHref && (
