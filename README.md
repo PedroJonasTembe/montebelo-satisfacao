@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Montebelo Indy · Sistema de Avaliação da Satisfação
 
-## Getting Started
+Questionário por código QR (PT e EN, 4 áreas) e painel com índice de satisfação, NPS, comentários, exportação Excel e códigos QR. Desenvolvido pela Raízes Agência Digital.
 
-First, run the development server:
+## Tecnologia
+
+Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · PostgreSQL (Neon) · Drizzle ORM · publicação na Vercel.
+
+## Variáveis de ambiente
+
+| Variável | Para quê |
+| --- | --- |
+| `DATABASE_URL` | Ligação PostgreSQL (Neon: usar o URL *pooled*) |
+| `SESSION_SECRET` | Chave das sessões do painel (mín. 32 caracteres aleatórios) |
+| `IP_HASH_SALT` | Sal para guardar o IP apenas como hash |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Primeiro administrador, criado no primeiro build |
+| `PUBLIC_BASE_URL` | Opcional: endereço usado nos QR (por defeito, o domínio actual) |
+
+## Desenvolvimento local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # e preencher
+npm run db:setup             # cria as tabelas e os dados iniciais
+npm run dev                  # http://localhost:3000  ·  painel em /painel
+npm test                     # testes dos cálculos
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Dados de demonstração (só local): `BASE=http://localhost:3000 npx tsx scripts/demo-data.ts`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Publicação
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O `npm run build` aplica primeiro as migrações e os dados iniciais (`scripts/migrate.ts`) e depois compila o Next.js. Na Vercel basta definir as variáveis acima.
 
-## Learn More
+Para alterar o esquema: editar `src/db/schema.ts` e correr `npm run db:generate` para criar a nova migração em `drizzle/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Estrutura
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/app/                 páginas públicas ([lang], q/[slug], obrigado)
+src/app/painel/          painel (visão geral, comentários, QR, login)
+src/app/api/             respostas, autenticação, exportação, QR
+src/db/                  esquema, ligação e dados iniciais
+src/lib/metrics.ts       regras de cálculo (IS, NPS, semáforo) + testes
+scripts/migrate.ts       migrações + seed
+```
