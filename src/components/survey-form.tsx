@@ -115,11 +115,11 @@ export function SurveyForm({
 
   return (
     <form onSubmit={submit} className="mt-4" noValidate>
-      <div className="sticky top-0 z-10 -mx-5 px-5 py-3 bg-sand/95 backdrop-blur">
-        <div className="h-1.5 rounded-full bg-sand-dark overflow-hidden">
-          <div className="h-full bg-gold transition-all" style={{ width: `${progress}%` }} />
+      <div className="sticky top-0 z-10 -mx-5 px-5 py-3 bg-cream-2/95 backdrop-blur">
+        <div className="h-2 rounded-full bg-pill overflow-hidden">
+          <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${progress}%` }} />
         </div>
-        <p className="mt-1 text-xs text-brand-soft">{tr.progress(answered, answerable.length)}</p>
+        <p className="mt-1.5 text-xs font-medium text-brand-soft">{tr.progress(answered, answerable.length)}</p>
       </div>
 
       <div className="grid gap-4 mt-2">
@@ -129,12 +129,12 @@ export function SurveyForm({
             <fieldset
               key={q.key}
               id={`q-${q.key}`}
-              className={`rounded-xl bg-white p-4 border shadow-sm ${isMissing ? "border-red-500 ring-2 ring-red-100" : "border-sand-dark"}`}
+              className={`rounded-3xl bg-white p-5 border transition ${isMissing ? "border-red-400 ring-4 ring-red-50" : "border-line"}`}
             >
               <legend className="sr-only">{q.text}</legend>
               <div className="flex items-start justify-between gap-3">
-                <p className="font-medium text-brand">{q.text}</p>
-                {!q.required && <span className="text-xs text-brand-soft shrink-0 mt-0.5">{tr.optional}</span>}
+                <p className="text-[17px] font-semibold text-brand leading-snug">{q.text}</p>
+                {!q.required && <span className="rounded-full bg-pill px-2.5 py-0.5 text-xs font-medium text-brand-soft shrink-0">{tr.optional}</span>}
               </div>
 
               {q.type === "RATING" && (
@@ -149,16 +149,16 @@ export function SurveyForm({
                           aria-label={`${n} – ${tr.stars[n - 1]}`}
                           aria-pressed={vals[q.key]?.rating === n}
                           onClick={() => set(q.key, { rating: n })}
-                          className="w-12 h-12 grid place-items-center rounded-lg active:scale-95 transition"
+                          className="w-12 h-12 grid place-items-center rounded-xl active:scale-90 transition hover:bg-cream"
                         >
-                          <svg viewBox="0 0 24 24" className={`w-9 h-9 ${on ? "text-gold" : "text-sand-dark"}`} fill="currentColor">
+                          <svg viewBox="0 0 24 24" className={`w-10 h-10 transition ${on ? "text-gold drop-shadow-sm" : "text-[#e8dfd0]"}`} fill="currentColor">
                             <path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.8z" />
                           </svg>
                         </button>
                       );
                     })}
                   </div>
-                  <p className="text-sm text-brand-soft h-5 mt-1">
+                  <p className="text-sm font-medium text-gold-deep h-5 mt-1">
                     {vals[q.key]?.rating ? tr.stars[(vals[q.key]!.rating as number) - 1] : ""}
                   </p>
                 </div>
@@ -175,8 +175,8 @@ export function SurveyForm({
                           key={n}
                           aria-pressed={sel}
                           onClick={() => set(q.key, { nps: n })}
-                          className={`h-11 rounded-md text-sm font-medium border transition ${
-                            sel ? "bg-brand text-white border-brand" : "bg-sand border-sand-dark text-brand hover:border-brand"
+                          className={`h-12 rounded-xl text-[15px] font-semibold border transition ${
+                            sel ? "bg-brand text-white border-brand" : n <= 6 ? "bg-white border-line text-brand hover:border-brand/40" : n <= 8 ? "bg-cream-2 border-line text-brand hover:border-brand/40" : "bg-cream border-gold-soft text-brand hover:border-gold"
                           }`}
                         >
                           {n}
@@ -201,8 +201,8 @@ export function SurveyForm({
                         key={o.value}
                         aria-pressed={sel}
                         onClick={() => set(q.key, { choice: o.value })}
-                        className={`px-4 h-11 rounded-full border text-sm transition ${
-                          sel ? "bg-brand text-white border-brand" : "bg-white border-sand-dark text-brand hover:border-brand"
+                        className={`px-5 h-12 rounded-full border text-[15px] font-medium transition ${
+                          sel ? "bg-brand text-white border-brand" : "bg-white border-line text-brand hover:border-brand/40"
                         }`}
                       >
                         {o.label}
@@ -219,7 +219,7 @@ export function SurveyForm({
                   maxLength={3000}
                   rows={4}
                   placeholder={tr.commentPh}
-                  className="mt-3 w-full rounded-lg border border-sand-dark p-3 focus:outline-none focus:border-brand"
+                  className="mt-3 w-full rounded-2xl border border-line bg-cream-2 p-4 text-[15px] focus:outline-none focus:border-brand/40 focus:bg-white"
                 />
               )}
 
@@ -228,16 +228,16 @@ export function SurveyForm({
           );
         })}
 
-        <div className="rounded-xl bg-white p-4 border border-sand-dark shadow-sm">
+        <div className="rounded-3xl bg-white p-5 border border-line">
           <label className="flex items-center gap-3 cursor-pointer">
-            <input type="checkbox" checked={wantContact} onChange={(e) => setWantContact(e.target.checked)} className="w-5 h-5 accent-[#3e3934]" />
-            <span className="font-medium text-brand">{tr.wantContact}</span>
+            <input type="checkbox" checked={wantContact} onChange={(e) => setWantContact(e.target.checked)} className="w-6 h-6 accent-[#3e3934]" />
+            <span className="text-[15px] font-semibold text-brand">{tr.wantContact}</span>
           </label>
           {wantContact && (
             <div className="mt-3 grid gap-2">
-              <input placeholder={tr.name} value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} className="rounded-lg border border-sand-dark p-3" />
-              <input type="email" placeholder={tr.email} value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} className="rounded-lg border border-sand-dark p-3" />
-              <input placeholder={tr.room} value={contact.room} onChange={(e) => setContact({ ...contact, room: e.target.value })} className="rounded-lg border border-sand-dark p-3" />
+              <input placeholder={tr.name} value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} className="h-12 rounded-2xl border border-line bg-cream-2 px-4 text-[15px] focus:outline-none focus:border-brand/40 focus:bg-white" />
+              <input type="email" placeholder={tr.email} value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} className="h-12 rounded-2xl border border-line bg-cream-2 px-4 text-[15px] focus:outline-none focus:border-brand/40 focus:bg-white" />
+              <input placeholder={tr.room} value={contact.room} onChange={(e) => setContact({ ...contact, room: e.target.value })} className="h-12 rounded-2xl border border-line bg-cream-2 px-4 text-[15px] focus:outline-none focus:border-brand/40 focus:bg-white" />
               <p className="text-xs text-brand-soft">{tr.consentNote}</p>
             </div>
           )}
@@ -246,12 +246,12 @@ export function SurveyForm({
         <input type="text" name="website" value={hp} onChange={(e) => setHp(e.target.value)} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
         {status === "error" && <p className="text-red-600 text-sm">{tr.error}</p>}
-        {status === "limit" && <p className="rounded-lg bg-gold-soft text-brand p-3 text-sm">{tr.limit}</p>}
+        {status === "limit" && <p className="rounded-2xl bg-cream text-brand p-4 text-sm font-medium">{tr.limit}</p>}
 
         <button
           type="submit"
           disabled={status === "sending" || status === "limit"}
-          className="rounded-xl bg-brand text-white py-4 text-lg font-medium shadow-sm hover:bg-brand-dark disabled:opacity-60"
+          className="h-16 rounded-full bg-brand text-white text-lg font-semibold hover:bg-brand-dark transition disabled:opacity-60"
         >
           {status === "sending" ? tr.sending : tr.send}
         </button>

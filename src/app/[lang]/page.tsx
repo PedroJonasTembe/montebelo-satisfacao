@@ -1,18 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Shell, AreaIcon } from "@/components/public";
+import { ChevronRight } from "lucide-react";
+import { Shell } from "@/components/public";
+import { areaIcon } from "@/components/area-icons";
 import { getActiveAreas } from "@/lib/questionnaire";
 import { isLocale, t } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
-export default async function Areas({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ lang: string }>;
-  searchParams: Promise<{ p?: string }>;
-}) {
+export default async function Areas({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ p?: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const { p } = await searchParams;
@@ -22,25 +18,28 @@ export default async function Areas({
 
   return (
     <Shell backHref={`/${q}`} backLabel={tr.back}>
-      <h1 className="text-2xl font-semibold text-brand">{tr.chooseArea}</h1>
-      <p className="text-brand-soft mt-1">{tr.welcomeText}</p>
-      <div className="mt-6 grid gap-3">
-        {list.map((a) => (
-          <Link
-            key={a.slug}
-            href={`/${lang}/q/${a.slug}${q}`}
-            className="flex items-center gap-4 rounded-xl bg-white p-4 border border-sand-dark shadow-sm hover:border-brand transition"
-          >
-            <span className="shrink-0 grid place-items-center w-12 h-12 rounded-full bg-gold-soft text-brand">
-              <AreaIcon name={a.icon} />
-            </span>
-            <span className="flex-1">
-              <span className="block font-semibold text-brand">{lang === "pt" ? a.namePt : a.nameEn}</span>
-              <span className="block text-sm text-brand-soft">{lang === "pt" ? a.descPt : a.descEn}</span>
-            </span>
-            <span className="text-brand-soft" aria-hidden>›</span>
-          </Link>
-        ))}
+      <h1 className="text-3xl font-bold tracking-tight text-brand">{tr.chooseArea}</h1>
+      <p className="mt-2 text-brand/70">{tr.welcomeText}</p>
+      <div className="mt-7 grid gap-3">
+        {list.map((a) => {
+          const Icon = areaIcon(a.slug);
+          return (
+            <Link
+              key={a.slug}
+              href={`/${lang}/q/${a.slug}${q}`}
+              className="group flex items-center gap-4 rounded-3xl bg-white p-5 border border-line hover:border-gold transition"
+            >
+              <span className="shrink-0 grid place-items-center w-14 h-14 rounded-2xl bg-cream text-gold-deep">
+                <Icon className="w-6 h-6" />
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className="block text-[17px] font-semibold text-brand">{lang === "pt" ? a.namePt : a.nameEn}</span>
+                <span className="block text-sm text-brand-soft mt-0.5">{lang === "pt" ? a.descPt : a.descEn}</span>
+              </span>
+              <ChevronRight className="w-5 h-5 text-brand-soft transition group-hover:translate-x-0.5" />
+            </Link>
+          );
+        })}
       </div>
     </Shell>
   );

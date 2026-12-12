@@ -24,12 +24,12 @@ export default async function Thanks({
   return (
     <Shell>
       <div className="text-center pt-8">
-        <div className="mx-auto w-16 h-16 rounded-full bg-gold-soft grid place-items-center text-gold">
+        <div className="mx-auto w-20 h-20 rounded-full bg-cream grid place-items-center text-gold-deep">
           <svg viewBox="0 0 24 24" className="w-9 h-9" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12.5l4.5 4.5L19 7.5" />
           </svg>
         </div>
-        <h1 className="mt-5 text-2xl font-semibold text-brand">{tr.thanksTitle}</h1>
+        <h1 className="mt-6 text-4xl font-bold tracking-tight text-brand">{tr.thanksTitle}</h1>
         <p className="mt-2 text-brand-soft">{tr.thanksText}</p>
 
         {showLinks && (
@@ -37,12 +37,12 @@ export default async function Thanks({
             <p className="text-sm text-brand">{tr.reviewAsk}</p>
             <div className="mt-3 grid gap-3">
               {links.google && (
-                <a href={links.google} target="_blank" rel="noopener" className="rounded-xl bg-white border border-sand-dark py-3 font-medium text-brand hover:border-brand">
+                <a href={links.google} target="_blank" rel="noopener" className="rounded-full bg-white border border-line h-14 grid place-items-center font-semibold text-brand hover:border-gold">
                   Google
                 </a>
               )}
               {links.tripadvisor && (
-                <a href={links.tripadvisor} target="_blank" rel="noopener" className="rounded-xl bg-white border border-sand-dark py-3 font-medium text-brand hover:border-brand">
+                <a href={links.tripadvisor} target="_blank" rel="noopener" className="rounded-full bg-white border border-line h-14 grid place-items-center font-semibold text-brand hover:border-gold">
                   TripAdvisor
                 </a>
               )}
@@ -50,7 +50,7 @@ export default async function Thanks({
           </div>
         )}
 
-        <Link href={`/${lang}${q}`} className="mt-10 inline-block text-brand underline underline-offset-4">
+        <Link href={`/${lang}${q}`} className="mt-10 inline-flex items-center justify-center h-14 px-8 rounded-full bg-brand text-white font-semibold hover:bg-brand-dark">
           {tr.another}
         </Link>
       </div>
