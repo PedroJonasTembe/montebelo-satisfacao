@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LayoutGrid, MessageSquareText, ClipboardList, QrCode, LogOut, PanelLeftClose, PanelLeftOpen, Menu, X, Search } from "lucide-react";
+import { LayoutGrid, MessageSquareText, ClipboardList, QrCode, FileText, LogOut, PanelLeftClose, PanelLeftOpen, Menu, X, Search } from "lucide-react";
 import { areaIcon } from "./area-icons";
 import { Logo, LogoMark } from "./brand";
 
@@ -46,7 +46,13 @@ export function Sidebar({ user, areas, pending }: Props) {
         { href: "/painel/respostas", label: "Respostas", icon: ClipboardList },
       ],
     },
-    { title: "Ferramentas", items: [{ href: "/painel/qr", label: "Códigos QR", icon: QrCode }] },
+    {
+      title: "Ferramentas",
+      items: [
+        { href: "/painel/relatorios", label: "Relatórios", icon: FileText },
+        { href: "/painel/qr", label: "Códigos QR", icon: QrCode },
+      ],
+    },
   ];
 
   const isActive = (href: string) => (href === "/painel" ? path === "/painel" : path.startsWith(href));

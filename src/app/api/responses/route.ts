@@ -1,10 +1,12 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { z } from "zod";
 import { createHash } from "crypto";
 import { and, eq, gte, sql } from "drizzle-orm";
 import { db, responses, answers, comments, touchpoints } from "@/db";
 import { getPublishedQuestionnaire } from "@/lib/questionnaire";
 import { average, isNegativeResponse, toneFromAverage } from "@/lib/metrics";
+import { sendNegativeAlert } from "@/lib/alerts";
+import { baseUrlFrom } from "@/lib/base-url";
 
 export const runtime = "nodejs";
 
@@ -113,7 +115,9 @@ export async function POST(req: Request) {
   const consent = !!body.contact?.consent;
   const commentText = body.comment?.trim();
 
-  await db.transaction(async (tx) => {
+  const negative = isNegativeResponse(avg, overall, q.area.alertThreshold);
+  const suspicious = durationMs < MIN_DURATION_MS;
+  const newId = await db.transaction(async (tx) => {
     const [r] = await tx
       .insert(responses)
       .values({
@@ -124,10 +128,10 @@ export async function POST(req: Request) {
         deviceId: body.deviceId,
         ipHash,
         durationMs,
-        suspicious: durationMs < MIN_DURATION_MS,
+        suspicious,
         ratingAvg: avg,
         npsScore,
-        isNegative: isNegativeResponse(avg, overall, q.area.alertThreshold),
+        isNegative: negative,
         contactConsent: consent,
         contactName: consent ? body.contact?.name?.trim() || null : null,
         contactEmail: consent ? body.contact?.email?.trim() || null : null,
@@ -147,7 +151,14 @@ export async function POST(req: Request) {
       }));
     if (rows.length) await tx.insert(answers).values(rows);
     if (commentText) await tx.insert(comments).values({ responseId: r.id, text: commentText, tone: toneFromAverage(avg) });
+    return r.id;
   });
+
+  // alerta por e-mail depois de responder ao cliente (não atrasa o envio)
+  if (negative && !suspicious) {
+    const base = baseUrlFrom(req);
+    after(() => sendNegativeAlert(newId, base));
+  }
 
   return NextResponse.json({ ok: true, showReviewLinks: (overall ?? avg ?? 0) >= 4 }, { status: 201 });
 }
